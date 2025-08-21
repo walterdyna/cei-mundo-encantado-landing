@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CEI Mundo Encantado • Vila Velha/ES</title>
+  <meta name="description" content="Uma creche/CEI acolhedora, segura e lúdica em Vila Velha/ES. Agende uma visita e encante-se."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Fredoka+One&display=swap" rel="stylesheet">
+  <meta property="og:title" content="CEI Mundo Encantado" />
+  <meta property="og:description" content="Acolhimento, segurança e aprendizagem brincando." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/front-1.png" />
+  <meta name="theme-color" content="#4ec3ff">
+  <style>
+    :root{
+      --bg:#e8fbff;
+      --ink:#17324a;
+      --brand:#34c6ff;
+      --brand-dark:#1e9fd1;
+      --accent:#ff6ec7;
+      --sun:#FFD866;
+      --grass:#66D17E;
+      --card:#ffffffee;
+      --shadow:0 12px 30px rgba(0,0,0,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; color:var(--ink); background:
+      radial-gradient(2000px 50% at 50% -10%, #b6ecff 0, #c9f4ff 40%, var(--bg) 70%);
+      overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:800}
+    .brand .logo{
+      width:42px;height:42px;border-radius:50%;
+      background:conic-gradient(from 10deg,#fff 0 30%,#4ec3ff 0 60%,#ffd95f 0 85%, #ff8bd1 0 100%);
+      display:grid;place-items:center;box-shadow:var(--shadow)
+    }
+    .tag{font-family:'Fredoka One', system-ui; letter-spacing:.5px}
+    .nav a.btn{padding:10px 16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:700}
+    .nav a.btn:hover{background:var(--brand-dark)}
+    /* Hero */
+    .hero{position:relative;padding:90px 0 40px;overflow:hidden}
+    .cloud{position:absolute;filter:drop-shadow(0 8px 16px rgba(0,0,0,.08));opacity:.85}
+    .cloud svg{display:block}
+    .c1{left:-120px;top:60px;transform:scale(1.2)}
+    .c2{right:-80px;top:140px;transform:scale(1.1)}
+    .c3{left:40%;top:-40px;transform:scale(.9)}
+    @keyframes floaty {from{transform:translateY(0)}50%{transform:translateY(-12px)}to{transform:translateY(0)}}
+    .floating{animation:floaty 5s ease-in-out infinite}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+    .h-title{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 14px;font-weight:800}
+    .h-sub{font-size:clamp(16px,2.5vw,20px);opacity:.9;margin:0 0 22px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{cursor:pointer;border:0;padding:14px 20px;border-radius:16px;font-weight:800}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),#50e3c2);color:#00384d;box-shadow:var(--shadow)}
+    .btn.ghost{background:#fff;border:2px dashed #65b7ff88}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid #74e29e;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:14px}
+    .hero-card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:18px;cursor:zoom-in}
+    .ribbon{position:absolute;top:18px;right:-56px;transform:rotate(12deg);background:var(--accent);color:#fff;padding:12px 60px;border-radius:14px;font-weight:800;box-shadow:var(--shadow)}
+    /* Sections */
+    section{padding:70px 0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .card h3{margin:0 0 8px}
+    .pill{display:inline-block;background:#eaf7ff;border:1px solid #bfe8ff;padding:6px 10px;border-radius:999px;margin:6px 6px 0 0;font-size:13px}
+    /* Time line */
+    .timeline{position:relative;border-left:4px dashed #9edcff;margin-left:14px;padding-left:18px}
+    .t-item{margin:18px 0}
+    .t-dot{width:14px;height:14px;background:var(--brand);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #9edcff}
+    /* Gallery modal */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center}
+    .lightbox img{max-width:90vw;max-height:85vh;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .lightbox.active{display:flex}
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea,select{padding:12px 14px;border-radius:12px;border:1px solid #cfefff;background:#fff;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    iframe.map{width:100%;height:380px;border:0;border-radius:16px;box-shadow:var(--shadow)}
+    /* Footer */
+    footer{padding:40px 0 80px;background:#fff;border-top:1px solid #e8f4ff}
+    .foot{display:flex;gap:22px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .float-whats{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;font-weight:900;font-size:28px;box-shadow:var(--shadow)}
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 620px){ .cards{grid-template-columns:1fr} .gallery img{height:180px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐞</div>
+        <span class="tag">CEI Mundo Encantado</span>
+      </div>
+      <nav aria-label="principal">
+        <a class="btn" href="#proposta">Proposta</a>
+        <a class="btn" href="#galeria">Galeria</a>
+        <a class="btn" href="#contato">Contato</a>
+        <a class="btn btn primary" href="#agendar" id="agendar-topo">Agendar visita</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="cloud c1 floating" aria-hidden="true">
+      <svg width="180" height="80" viewBox="0 0 180 80" fill="none"><path d="M10 60c0-16 14-30 30-30 7 0 13 2 18 6 5-19 23-33 44-33 25 0 45 20 45 45h23c6 0 10 4 10 10s-4 10-10 10H10c-6 0-10-4-10-10s4-10 10-10z" fill="white"/></svg>
+    </div>
+    <div class="cloud c2 floating" aria-hidden="true">
+      <svg width="210" height="90" viewBox="0 0 210 90" fill="none"><path d="M20 65c0-16 14-30 30-30 7 0 13 2 18 6 5-19 23-33 44-33 25 0 45 20 45 45h43c6 0 10 4 10 10s-4 10-10 10H20c-6 0-10-4-10-10s4-10 10-10z" fill="white"/></svg>
+    </div>
+    <div class="cloud c3 floating" aria-hidden="true">
+      <svg width="160" height="70" viewBox="0 0 160 70" fill="none"><path d="M10 45c0-16 14-30 30-30 7 0 13 2 18 6 5-19 23-33 44-33 25 0 45 20 45 45h13c6 0 10 4 10 10s-4 10-10 10H10c-6 0-10-4-10-10s4-10 10-10z" fill="white"/></svg>
+    </div>
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">☀️ Aprender brincando • Segurança e carinho</div>
+        <h1 class="h-title">Um <span style="background:linear-gradient(90deg,#ff8bd1,#ffd95f,#34c6ff);-webkit-background-clip:text;background-clip:text;color:transparent">mundo encantado</span> para a primeira infância.</h1>
+        <p class="h-sub">Berçário ao pré-escolar, propostas lúdicas, alimentação balanceada e equipe apaixonada por cuidar. No coração de Vila Velha/ES.</p>
+        <div class="cta">
+          <a class="btn primary" href="#agendar">Quero agendar uma visita</a>
+          <a class="btn ghost" href="#galeria">Ver a escola por dentro</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="ribbon">Aberto para matrículas</div>
+        <div class="gallery" id="homeGallery">
+          <img src="assets/front-1.png" alt="Fachada da escola 1" />
+          <img src="assets/front-2.png" alt="Fachada da escola 2" />
+          <img src="assets/front-3.png" alt="Fachada da escola 3" />
+          <img src="assets/front-4.png" alt="Fachada da escola 4" />
+        </div>
+        <small style="display:block;margin-top:8px;opacity:.7">Fotos do Google Street View – clique para ampliar.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="proposta">
+    <div class="container">
+      <h2 style="margin:0 0 14px;font-size:32px">Proposta pedagógica</h2>
+      <p style="opacity:.9;margin:0 0 22px">Desenvolvimento integral com base nas BNCC, projetos temáticos e muito brincar livre. Rotina acolhedora, registro diário para as famílias e ambientes preparados.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>🌱 Berçário & Maternal</h3>
+          <p>Afeto, estimulação sensorial, psicomotricidade, musicalização e rotina do soninho.</p>
+          <span class="pill">Sala do soninho</span><span class="pill">Cantinho da leitura</span><span class="pill">Fraldário</span>
+        </div>
+        <div class="card">
+          <h3>🧠 Pré-escolar</h3>
+          <p>Projetos por investigação, linguagem, natureza e sociedade, artes, matemática e movimento.</p>
+          <span class="pill">BNCC</span><span class="pill">Portfólios</span><span class="pill">Brincar ao ar livre</span>
+        </div>
+        <div class="card">
+          <h3>🛡️ Segurança & carinho</h3>
+          <p>Equipe capacitada, controle de acesso, comunicação com as famílias e alimentação balanceada.</p>
+          <span class="pill">Portão com monitoramento</span><span class="pill">Rotinas de higiene</span><span class="pill">Psicopedagogia parceira</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferenciais" style="background:linear-gradient(180deg,#ffffff 0,#f0fbff 100%)">
+    <div class="container">
+      <h2 style="margin:0 0 14px;font-size:32px">Diferenciais que encantam</h2>
+      <div class="cards">
+        <div class="card"><h3>📸 Diário da turma</h3><p>Resumo do dia e fotos compartilhados com a família.</p></div>
+        <div class="card"><h3>🍎 Cardápio nutricional</h3><p>Refeições pensadas por nutricionista (adaptações sob orientação).</p></div>
+        <div class="card"><h3>🎶 Arte e movimento</h3><p>Musicalização, contação de histórias e psicomotricidade.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <h2 style="margin:0 0 14px;font-size:32px">Galeria</h2>
+      <p style="opacity:.9;margin:0 22px 26px 0">A fachada já mostra o clima lúdico. Em breve, adicione fotos internas e vídeos dos espaços.</p>
+      <div class="gallery">
+        <img src="./assets/1.jpg" alt="Fachada" />
+        <img src="./assets/2.jpg" alt="Fachada 2" />
+        <img src="./assets/3.jpg" alt="Fachada 3" />
+        <img src="./assets/4.jpg" alt="Fachada 4" />
+      </div>
+    </div>
+  </section>
+
+  <section id="agendar" style="background:radial-gradient(1200px 60% at 50% 0,#d3f5ff 0, transparent 70%)">
+    <div class="container contact-grid">
+      <div>
+        <h2 style="margin:0 0 14px;font-size:32px">Agende uma visita</h2>
+        <p style="opacity:.9">Vamos adorar receber sua família para conhecer os espaços e a proposta. Informe seus dados e escolha um horário.</p>
+        <form id="visitForm" aria-label="Formulário de agendamento">
+          <input required name="nome" placeholder="Seu nome completo*" />
+          <input required name="telefone" placeholder="WhatsApp*" />
+          <select name="serie" aria-label="Faixa">
+            <option value="Berçário">Berçário</option>
+            <option value="Maternal">Maternal</option>
+            <option value="Pré I/II">Pré I/II</option>
+          </select>
+          <input name="data" type="date" />
+          <textarea name="mensagem" placeholder="Mensagem (opcional)"></textarea>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn primary" type="submit">Enviar por WhatsApp</button>
+            <button class="btn ghost" type="button" id="copyText">Copiar resumo</button>
+          </div>
+          <small>Ao clicar, abriremos seu WhatsApp com a mensagem pronta.</small>
+        </form>
+      </div>
+      <div>
+        <iframe class="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=-20.377024,-40.3086336&output=embed"></iframe>
+        <div class="timeline" style="margin-top:16px">
+          <div class="t-item"><div class="t-dot"></div> <strong>Endereço:</strong> ver mapa acima</div>
+          <div class="t-item"><div class="t-dot"></div> <strong>Horário:</strong> seg a sex, 7h – 18h</div>
+          <div class="t-item"><div class="t-dot"></div> <strong>Contato oficial:</strong> (27) 99813-1538.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="container foot">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐞</div>
+        <div>
+          <div class="tag">CEI Mundo Encantado</div>
+          <small>Vila Velha/ES • Cuidado, segurança e aprendizagem.</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="#proposta">Proposta</a>
+        <a class="btn" href="#galeria">Galeria</a>
+        <a class="btn" href="#agendar">Agendar</a>
+      </div>
+    </div>
+    <div style="text-align:center; padding:20px 0; border-top:1px solid #e8f4ff; margin-top:20px;">
+      <p style="margin:0; font-size:14px; color:#666;">
+        © 2025 CEI Mundo Encantado. Todos os direitos reservados.
+        <br>
+        Desenvolvido por <a href="https://www.walterdyna.com.br" target="_blank" rel="noopener noreferrer" style="color:var(--brand); font-weight:600;">Walter Dyna</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating button (substitua pelo número oficial da escola) -->
+  <a class="float-whats" id="whatsFloat" href="#" aria-label="Abrir WhatsApp">✆</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <img alt="" id="lightboxImg"/>
+  </div>
+
+  <script>
+    // CONFIGURAÇÕES
+    const WHATS_NUMBER = "5527998131538"; // Ex.: "5527999999999" (DDI + DDD + número) -> preencha com o número oficial da escola
+
+    // Lightbox simples para as imagens
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('active');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('active'));
+
+    // Formulário -> WhatsApp
+    const form = document.getElementById('visitForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const resumo = `👶 *Agendamento de visita*%0A`+
+        `*Nome:* ${data.nome}%0A`+
+        `*WhatsApp:* ${data.telefone}%0A`+
+        `*Faixa:* ${data.serie}%0A`+
+        (data.data ? `*Data sugerida:* ${data.data}%0A` : '')+
+        (data.mensagem ? `*Mensagem:* ${data.mensagem}%0A` : '');
+      if(!WHATS_NUMBER){
+        alert("Defina o número do WhatsApp no código (const WHATS_NUMBER). Abrirei a janela para copiar.");
+        navigator.clipboard.writeText(decodeURIComponent(resumo.replaceAll('%0A','\n')));
+        return;
+      }
+      const url = `https://wa.me/${WHATS_NUMBER}?text=${resumo}`;
+      window.open(url, "_blank");
+      confete();
+    });
+
+    // Copiar resumo
+    document.getElementById('copyText').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(form).entries());
+      const resumoPlain = `Agendamento de visita \\n`+
+        `Nome: ${data.nome}\\n`+
+        `WhatsApp: ${data.telefone}\\n`+
+        `Faixa: ${data.serie}\\n`+
+        (data.data ? `Data sugerida: ${data.data}\\n` : '')+
+        (data.mensagem ? `Mensagem: ${data.mensagem}\\n` : '');
+      navigator.clipboard.writeText(resumoPlain);
+      alert("Resumo copiado ✅");
+    });
+
+    // Botão flutuante WhatsApp
+    const wf = document.getElementById('whatsFloat');
+    wf.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const url = WHATS_NUMBER ? `https://wa.me/${WHATS_NUMBER}` : '#';
+      if(WHATS_NUMBER) window.open(url, "_blank");
+      else alert("Defina o número do WhatsApp no código (const WHATS_NUMBER).");
+    });
+
+    // Micro confete (sem libs/CDN)
+    function confete(){
+      const burst = document.createElement('div');
+      burst.style.position='fixed';
+      burst.style.inset='0';
+      burst.style.pointerEvents='none';
+      document.body.appendChild(burst);
+      for(let i=0;i<80;i++){
+        const s = document.createElement('span');
+        s.textContent = ['🎈','✨','🌈','🧸','🟡','🔵','🟣'][Math.floor(Math.random()*7)];
+        s.style.position='absolute';
+        s.style.left=Math.random()*100+'%';
+        s.style.top='-10px';
+        s.style.fontSize=(12+Math.random()*18)+'px';
+        s.style.transition='transform 1200ms ease-out, opacity 1200ms ease-out';
+        burst.appendChild(s);
+        requestAnimationFrame(()=>{
+          s.style.transform=`translateY(${window.innerHeight+40}px) rotate(${(Math.random()*200-100)}deg)`;
+          s.style.opacity='0';
+        });
+      }
+      setTimeout(()=>burst.remove(),1300);
+    }
+
+    // Acessibilidade: pular para conteúdo ao pressionar '.''
+    window.addEventListener('keydown', (e)=>{
+      if(e.key==='.'){document.querySelector('main')?.focus()}
+    });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Preschool",
+    "name": "CEI Mundo Encantado",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vila Velha",
+      "addressRegion": "ES",
+      "addressCountry": "BR"
+    },
+    "geo": {"@type": "GeoCoordinates", "latitude": -20.377024, "longitude": -40.3086336},
+    "url": "https://example.com",
+    "description": "Acolhimento, segurança e aprendizagem brincando."
+  }
+  </script>
+</body>
+</html>
