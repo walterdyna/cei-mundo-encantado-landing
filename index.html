@@ -96,7 +96,22 @@
       .cards{grid-template-columns:1fr 1fr}
       .contact-grid{grid-template-columns:1fr}
     }
-    @media (max-width: 620px){ .cards{grid-template-columns:1fr} .gallery img{height:180px} }
+    @media (max-width: 620px){ 
+      .cards{grid-template-columns:1fr} 
+      .gallery img{height:180px} 
+    }
+    
+    /* Hide buttons on mobile devices */
+    @media (max-width: 768px){
+      .nav a.btn,
+      .cta .btn,
+      footer .btn,
+      .contact-grid .btn,
+      .btn.ghost,
+      .btn.primary {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -247,7 +262,7 @@
     </div>
     <div style="text-align:center; padding:20px 0; border-top:1px solid #e8f4ff; margin-top:20px;">
       <p style="margin:0; font-size:14px; color:#666;">
-        © 2025 CEI Mundo Encantado. Todos os direitos reservados.
+        © 202 CEI Mundo Encantado. Todos os direitos reservados.
         <br>
         Desenvolvido por <a href="https://www.walterdyna.com.br" target="_blank" rel="noopener noreferrer" style="color:var(--brand); font-weight:600;">Walter Dyna</a>
       </p>
